@@ -1,0 +1,185 @@
+/* ============================================================
+   The Fantasy Sanctuary - Dynasty Trade Calculator styles
+   Site design system: #13131f background, #22223a surface,
+   #a78bfa accent, Nunito Sans. Everything is scoped to
+   #tfs-trade-calc so the theme can't override it and it can't
+   leak into the rest of the page.
+   ============================================================ */
+
+/* Dark page around the tool, footer left alone */
+body:has(#tfs-trade-calc) #inner-wrap { background: #13131f; }
+body:has(#tfs-trade-calc) .content-bg,
+body:has(#tfs-trade-calc) article { background: transparent !important; box-shadow: none !important; }
+
+#tfs-trade-calc {
+  --bg: #13131f; --surface: #22223a; --surface2: #2a2a45; --border: #3a3a5c;
+  --accent: #a78bfa; --accent-light: #c4b5fd; --text: #e8e8f0; --muted: #9898b0;
+  --qb: #ef4444; --rb: #3b82f6; --wr: #10b981; --te: #f59e0b; --pick: #f472b6;
+  --good: #34d399; --bad: #f87171;
+  max-width: 1040px; margin: 0 auto; padding: 8px 0 40px;
+  color: var(--text); font-family: "Nunito Sans", Nunito, system-ui, sans-serif; font-size: 15px; line-height: 1.4;
+}
+#tfs-trade-calc *, #tfs-trade-calc *::before, #tfs-trade-calc *::after { box-sizing: border-box; }
+#tfs-trade-calc [hidden] { display: none !important; }
+
+/* Neutralise theme styling on form controls */
+#tfs-trade-calc button, #tfs-trade-calc input, #tfs-trade-calc select {
+  font: inherit; color: inherit; margin: 0; letter-spacing: normal; text-transform: none;
+  box-shadow: none; text-shadow: none; line-height: 1.2;
+}
+#tfs-trade-calc button { background: none; border: 0; padding: 0; border-radius: 0; cursor: pointer; }
+#tfs-trade-calc button:disabled { cursor: default; }
+#tfs-trade-calc button:focus-visible, #tfs-trade-calc input:focus-visible, #tfs-trade-calc select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+#tfs-trade-calc h1, #tfs-trade-calc h3, #tfs-trade-calc p { margin: 0; color: inherit; }
+
+/* -- Building blocks -- */
+#tfs-trade-calc .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+#tfs-trade-calc .seg { display: inline-flex; gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+#tfs-trade-calc .seg-wrap { flex-wrap: wrap; }
+#tfs-trade-calc .seg button { padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; transition: background .15s, color .15s; }
+#tfs-trade-calc .seg button:hover { color: var(--text); background: rgba(167,139,250,.08); }
+#tfs-trade-calc .seg button.on { background: var(--accent); color: var(--bg); }
+#tfs-trade-calc .btn { padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 800; background: var(--surface2); border: 1px solid var(--border); color: var(--text); white-space: nowrap; transition: border-color .15s, background .15s; }
+#tfs-trade-calc .btn:hover { border-color: var(--accent); }
+#tfs-trade-calc .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+#tfs-trade-calc .btn-primary:hover { background: var(--accent-light); border-color: var(--accent-light); }
+#tfs-trade-calc .btn-ghost { background: transparent; color: var(--muted); }
+#tfs-trade-calc .pos { display: inline-block; min-width: 40px; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 800; text-align: center; flex-shrink: 0; }
+#tfs-trade-calc .pos-qb   { color: var(--qb);   background: rgba(239,68,68,.15); }
+#tfs-trade-calc .pos-rb   { color: var(--rb);   background: rgba(59,130,246,.15); }
+#tfs-trade-calc .pos-wr   { color: var(--wr);   background: rgba(16,185,129,.15); }
+#tfs-trade-calc .pos-te   { color: var(--te);   background: rgba(245,158,11,.15); }
+#tfs-trade-calc .pos-pick { color: var(--pick); background: rgba(244,114,182,.15); }
+
+/* -- Header -- */
+#tfs-trade-calc .tc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+#tfs-trade-calc .tc-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(167,139,250,.14); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+#tfs-trade-calc .tc-title { font-size: clamp(28px, 4.5vw, 40px); font-weight: 900; line-height: 1.1; color: #fff; }
+#tfs-trade-calc .tc-sub { color: var(--muted); margin-top: 6px; max-width: 560px; }
+#tfs-trade-calc .status-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface); }
+#tfs-trade-calc .tc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+#tfs-trade-calc .tc-dot.live { background: var(--good); box-shadow: 0 0 6px var(--good); }
+#tfs-trade-calc .tc-dot.err { background: var(--bad); }
+#tfs-trade-calc .tc-icon { width: 26px; height: 26px; border-radius: 50%; font-size: 15px; color: var(--muted); }
+#tfs-trade-calc .tc-icon:hover { color: var(--accent); background: rgba(167,139,250,.1); }
+
+/* -- Bar: format, settings, Sleeper -- */
+#tfs-trade-calc .tc-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+#tfs-trade-calc .tc-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13px; font-weight: 800; color: var(--text); }
+#tfs-trade-calc .tc-toggle:hover, #tfs-trade-calc .tc-toggle.open { border-color: var(--accent); }
+#tfs-trade-calc .tc-toggle-sum { font-weight: 600; color: var(--accent-light); }
+#tfs-trade-calc .tc-toggle-sum:empty { display: none; }
+#tfs-trade-calc .tc-caret { color: var(--muted); transition: transform .15s; }
+#tfs-trade-calc .tc-toggle.open .tc-caret { transform: rotate(180deg); }
+#tfs-trade-calc .tc-drawer { padding: 16px 18px; margin-bottom: 12px; }
+#tfs-trade-calc .tc-set-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+#tfs-trade-calc .tc-set-label { min-width: 96px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#tfs-trade-calc .tc-note { text-transform: none; letter-spacing: 0; font-weight: 600; opacity: .8; }
+#tfs-trade-calc .tc-mults { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 10px 0 4px; border-top: 1px solid var(--border); }
+#tfs-trade-calc .tc-hint { font-size: 12px; color: var(--muted); }
+
+/* Sleeper */
+#tfs-trade-calc .tc-sl-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+#tfs-trade-calc .tc-sl-row input, #tfs-trade-calc .tc-sl-row select {
+  flex: 1; min-width: 200px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px;
+}
+#tfs-trade-calc .tc-sl-teams label { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#tfs-trade-calc .tc-sl-teams select { width: 100%; text-transform: none; letter-spacing: 0; font-weight: 600; }
+#tfs-trade-calc .tc-sl-status { font-size: 13px; color: var(--muted); }
+#tfs-trade-calc .tc-sl-status.ok { color: var(--good); }
+#tfs-trade-calc .tc-sl-status.err { color: var(--bad); }
+#tfs-trade-calc .tc-textbtn { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: underline; }
+
+/* -- Search -- */
+#tfs-trade-calc .tc-search { position: relative; margin-bottom: 14px; }
+#tfs-trade-calc .tc-search input {
+  width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 16px; font-weight: 600; outline: none;
+}
+#tfs-trade-calc .tc-search input:focus { border-color: var(--accent); }
+#tfs-trade-calc .tc-search input::placeholder { color: var(--muted); }
+#tfs-trade-calc .tc-results {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 50; max-height: 380px; overflow-y: auto;
+  background: var(--surface2); border: 1px solid var(--accent); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+#tfs-trade-calc .tc-res { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-bottom: 1px solid rgba(58,58,92,.6); }
+#tfs-trade-calc .tc-res:last-child { border-bottom: 0; }
+#tfs-trade-calc .tc-res .tc-name { flex: 1; font-weight: 700; color: #fff; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tfs-trade-calc .tc-res .tc-val { font-weight: 800; color: var(--accent-light); min-width: 44px; text-align: right; }
+#tfs-trade-calc .tc-add { padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 800; border: 1px solid var(--border); }
+#tfs-trade-calc .add-give { color: var(--bad); }
+#tfs-trade-calc .add-give:hover { background: rgba(248,113,113,.12); border-color: var(--bad); }
+#tfs-trade-calc .add-get { color: var(--good); }
+#tfs-trade-calc .add-get:hover { background: rgba(52,211,153,.12); border-color: var(--good); }
+#tfs-trade-calc .tc-used { font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 6px; }
+#tfs-trade-calc .tc-none { padding: 14px; color: var(--muted); font-style: italic; }
+
+/* -- The two sides -- */
+#tfs-trade-calc .tc-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+#tfs-trade-calc .tc-side { overflow: hidden; }
+#tfs-trade-calc .tc-side-head { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
+#tfs-trade-calc .tc-side-head h3 { font-size: 18px; font-weight: 900; }
+#tfs-trade-calc .side-give .tc-side-head { border-top: 3px solid var(--bad); }
+#tfs-trade-calc .side-get .tc-side-head { border-top: 3px solid var(--good); }
+#tfs-trade-calc .tc-total { font-size: 26px; font-weight: 900; color: #fff; }
+#tfs-trade-calc .tc-team-name { padding: 8px 16px 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+#tfs-trade-calc .tc-list { padding: 10px 12px; min-height: 70px; }
+#tfs-trade-calc .tc-empty { padding: 16px 6px; text-align: center; color: var(--muted); font-size: 14px; }
+#tfs-trade-calc .tc-chip { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 8px 8px 10px; margin-bottom: 6px; border-radius: 10px; background: var(--surface2); border: 1px solid transparent; text-align: left; }
+#tfs-trade-calc .tc-chip .tc-name { flex: 1; font-weight: 700; color: #fff; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tfs-trade-calc .tc-chip .tc-val { font-weight: 800; color: var(--accent-light); }
+#tfs-trade-calc .tc-x { width: 28px; height: 28px; border-radius: 8px; font-size: 18px; color: var(--muted); flex-shrink: 0; }
+#tfs-trade-calc .tc-x:hover { color: var(--bad); background: rgba(248,113,113,.12); }
+
+/* Roster pools (Sleeper) */
+#tfs-trade-calc .tc-pool { border-top: 1px solid var(--border); padding: 10px 12px 12px; }
+#tfs-trade-calc .tc-pool-head { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+#tfs-trade-calc .tc-pool-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
+#tfs-trade-calc .tc-pchip { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border-radius: 8px; text-align: left; font-size: 14px; }
+#tfs-trade-calc .tc-pchip:hover { background: rgba(167,139,250,.1); }
+#tfs-trade-calc .tc-pchip .tc-name { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tfs-trade-calc .tc-pchip .tc-val { font-weight: 700; color: var(--muted); }
+#tfs-trade-calc .tc-pchip.used { opacity: .35; }
+#tfs-trade-calc .tc-pool-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+/* -- Verdict -- */
+#tfs-trade-calc .tc-result { padding: 16px 18px; margin-bottom: 14px; }
+#tfs-trade-calc .tc-verdict { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+#tfs-trade-calc .tc-verdict strong { font-size: 22px; font-weight: 900; }
+#tfs-trade-calc .tc-verdict span { color: var(--muted); }
+#tfs-trade-calc .tc-verdict.win strong { color: var(--accent); }
+#tfs-trade-calc .tc-verdict.fair strong { color: var(--good); }
+#tfs-trade-calc .tc-verdict.lose strong { color: var(--bad); }
+#tfs-trade-calc .tc-verdict.neutral strong { color: var(--text); }
+#tfs-trade-calc .tc-meter { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--bg); margin-bottom: 12px; }
+#tfs-trade-calc .m-give { background: var(--bad); transition: width .4s; }
+#tfs-trade-calc .m-get { background: var(--good); transition: width .4s; }
+#tfs-trade-calc .tc-result-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+#tfs-trade-calc .tc-split { font-size: 14px; font-weight: 700; color: var(--accent-light); }
+#tfs-trade-calc .tc-actions { display: flex; gap: 8px; }
+
+/* -- Balancer -- */
+#tfs-trade-calc .tc-balancer { padding: 16px 18px; }
+#tfs-trade-calc .tc-bal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+#tfs-trade-calc .tc-bal-head h3 { font-size: 16px; font-weight: 900; }
+#tfs-trade-calc .tc-bal-head span { font-size: 13px; color: var(--muted); }
+#tfs-trade-calc .tc-bal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+#tfs-trade-calc .tc-chip-btn:hover { border-color: var(--accent); }
+
+/* -- Mobile -- */
+@media (max-width: 700px) {
+  #tfs-trade-calc .tc-sides, #tfs-trade-calc .tc-bal-grid { grid-template-columns: 1fr; }
+  #tfs-trade-calc .tc-head { align-items: flex-start; }
+  #tfs-trade-calc .tc-res { padding-left: 10px; gap: 6px; }
+  #tfs-trade-calc .tc-add { padding: 8px 10px; }
+  #tfs-trade-calc .tc-actions { width: 100%; }
+  #tfs-trade-calc .tc-actions .btn-primary { flex: 1; }
+}
+
+/* Toast lives on <body> */
+#tfs-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); z-index: 9999; opacity: 0; pointer-events: none;
+  padding: 12px 20px; border-radius: 12px; background: #22223a; border: 1px solid #a78bfa; color: #e8e8f0;
+  font: 700 14px "Nunito Sans", Nunito, system-ui, sans-serif; box-shadow: 0 8px 32px rgba(0,0,0,.5); transition: all .25s; }
+#tfs-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
